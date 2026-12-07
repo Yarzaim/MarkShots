@@ -6,6 +6,8 @@ MarkShots watches your screenshot folders and asks, for each new screenshot, whe
 
 ## MarkShots screenshot
 <img width="692" height="545" alt="main" src="https://github.com/user-attachments/assets/552f3acc-ec80-459b-9388-ce993b19f156" />
+<img width="1022" height="734" alt="Screenshot 2026-12-07 150101" src="https://github.com/user-attachments/assets/065c86a0-8aff-4fa0-9dd6-6cc83da5f7a5" />
+
 
 
 ## Download
