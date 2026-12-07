@@ -67,5 +67,5 @@ Get-FileHash .\MarkShotsSetup.exe -Algorithm SHA256
 
 ## License
 
-Copyright © 2026 YOUR NAME. All rights reserved.
+Copyright © 2026 Muhammad Zaim. All rights reserved.
 This is proprietary software. The source code is not publicly available.
