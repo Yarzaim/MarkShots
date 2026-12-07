@@ -4,8 +4,6 @@
 
 MarkShots watches your screenshot folders and asks, for each new screenshot, whether to **keep it forever** or **delete it after a chosen time**. Expired screenshots go to the Recycle Bin, so you can always restore them.
 
-![MarkShots screenshot](screenshots/main.png)
-
 ## Download
 
 **[⬇ Download MarkShots 1.0.0 for Windows](../../releases/latest)**
