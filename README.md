@@ -4,8 +4,7 @@
 
 MarkShots watches your screenshot folders and asks, for each new screenshot, whether to **keep it forever** or **delete it after a chosen time**. Expired screenshots go to the Recycle Bin, so you can always restore them.
 
-![MarkShots screenshot]
-<img width="692" height="545" alt="main" src="https://github.com/user-attachments/assets/552f3acc-ec80-459b-9388-ce993b19f156" />
+![MarkShots screenshot] <img width="692" height="545" alt="main" src="https://github.com/user-attachments/assets/552f3acc-ec80-459b-9388-ce993b19f156" />
 
 
 ## Download
