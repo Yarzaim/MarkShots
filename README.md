@@ -12,8 +12,10 @@ screenshots go to the Recycle Bin, so you can always restore them.
 ## Screenshots
 
 <p align="center">
-  <img src="docs/screenshots/main-window.png" alt="MarkShots main window" width="55%" />
-  <img src="docs/screenshots/prompt.png" alt="MarkShots screenshot prompt" width="41%" />
+  <img src="<img width="1034" height="703" alt="main-window" src="https://github.com/user-attachments/assets/0cf8b56f-20d2-43ab-8108-ef766db62f48" />
+" width="55%" />
+  <img src="<img width="768" height="710" alt="prompt" src="https://github.com/user-attachments/assets/3e9984cd-9227-4ca3-b0e7-7b5c8fbe8558" />
+" width="41%" />
 </p>
 
 ## Download
