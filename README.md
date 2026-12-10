@@ -6,37 +6,38 @@ MarkShots watches your screenshot folders and asks, for each new screenshot,
 whether to **keep it forever** or **delete it after a chosen time**. Expired
 screenshots go to the Recycle Bin, so you can always restore them.
 
-![Platform](https://img.shields.io/badge/platform-Windows%2010%2F11-2563EB)
-![Version](https://img.shields.io/badge/version-1.1.0-2563EB)
+![Platform](https://img.shields.io/badge/platform-Windows%2010%2F11%20%2B%20Android-2563EB)
+![Version](https://img.shields.io/badge/version-1.3.0-2563EB)
 
 ## Screenshots
 
-<img width="1034" height="703" alt="main-window" src="https://github.com/user-attachments/assets/0cf8b56f-20d2-43ab-8108-ef766db62f48" />
-<img width="768" height="710" alt="prompt" src="https://github.com/user-attachments/assets/3e9984cd-9227-4ca3-b0e7-7b5c8fbe8558" />
+<p align="center">
+  <img src="docs/screenshots/main-window.png" alt="MarkShots main window" width="55%" />
+  <img src="docs/screenshots/prompt.png" alt="MarkShots screenshot prompt" width="41%" />
+</p>
+<p align="center">
+  <img src="docs/screenshots/settings.png" alt="MarkShots settings" width="82%" />
 </p>
 
 ## Download
 
-**[⬇ Download MarkShots 1.1.0 for Windows](../../releases/latest)**
+**[⬇ Download MarkShots 1.3.0 for Windows & Android](../../releases/latest)**
 
-Requires Windows 10/11 (64-bit). No administrator rights needed.
+Requires Windows 10/11 (64-bit) for desktop (no administrator rights needed), and Android 8.0+ (API 26+) for the companion app.
 
 | File | Purpose |
 |---|---|
 | `MarkShotsSetup.exe` | **Recommended.** One double-click installs MarkShots for the current user. |
-| `MarkShots-1.1.0-Windows.zip` | Portable package with install/uninstall scripts. |
+| `MarkShots-1.3.0-Windows.zip` | Portable package with install/uninstall scripts. |
 | `MarkShots.exe` | Run directly, no install. |
 | `SHA256SUMS.txt` | Checksums to verify your download. |
 
-## What's new in 1.1.0
+## What's new in 1.3.0
 
-- **New MarkShots logo and app icon** applied throughout the app, shortcuts,
-  window, taskbar, and system tray.
-- **Fixed the taskbar icon.** MarkShots now has its own taskbar identity and
-  shows the MarkShots icon instead of appearing under the Python/IDLE button.
-- **Centered screenshot prompt.** The keep-or-delete prompt now opens in the
-  exact middle of the screen instead of the bottom-right corner.
-- Improved packaging, installer messages, and documentation.
+- **MarkShots Mobile for Android**: native Kotlin + Jetpack Compose companion app (`android/`) to manage phone screenshots, send screenshots to your PC, and share your clipboard in real time.
+- **Encrypted PC <-> Phone shared clipboard**: bidirectional text and image clipboard sync encrypted with AES-256-GCM over Wi-Fi/LAN (HTTP + live SSE + UDP auto-discovery) with automatic Classic Bluetooth RFCOMM fallback.
+- **Clipboard tab & Link Phone UI**: new **Clipboard** tab in the Windows app with history, pinning, image previews, and a **Link phone** dialog featuring QR code & 6-digit PIN pairing.
+- **Echo-loop protection**: SHA-256 deduplication ensures clips pushed between PC and Android never bounce back.
 
 See [CHANGELOG.md](CHANGELOG.md) for the full history.
 
@@ -44,8 +45,10 @@ See [CHANGELOG.md](CHANGELOG.md) for the full history.
 
 - Watches your screenshot folders automatically
 - Prompts you on every new screenshot: keep forever or set an expiry
+- Optional clipboard capture for Win+Shift+S even without Snipping Tool autosave
+- Quick 30 min / 4 hours / 3 days timers, plus any custom duration
 - Expired screenshots go to the Recycle Bin, never permanently deleted
-- Runs quietly in the system tray
+- Runs quietly in the system tray, with timed pause
 - Remembers your choice and supports a default action
 - Uninstalling never deletes your screenshots
 
@@ -54,7 +57,7 @@ See [CHANGELOG.md](CHANGELOG.md) for the full history.
 1. Download **MarkShotsSetup.exe** from the [Releases page](../../releases/latest)
    and run it.
 
-   *Prefer a portable install? Download `MarkShots-1.1.0-Windows.zip`, extract
+   *Prefer a portable install? Download `MarkShots-1.3.0-Windows.zip`, extract
    it, and run **Install MarkShots.cmd**.*
 
 2. The installer:
@@ -72,9 +75,15 @@ You can also run `MarkShots.exe` directly without installing.
 
 ### Using Win+Shift+S
 
-Enable **Auto save original screenshots** in the Snipping Tool. Otherwise
-Windows only copies the image to the clipboard and never saves a file for
-MarkShots to detect.
+Enable **Auto save original screenshots** in the Snipping Tool, or tick
+**Capture screenshots copied to the clipboard** in MarkShots Settings. Without
+one of those, Windows only copies the image to the clipboard and never saves a
+file for MarkShots to detect.
+
+Clipboard capture is off by default. When it is on, MarkShots saves the copied
+image to `%APPDATA%\MarkShots\clipboard` and prompts for it like any other
+screenshot. It waits a moment first so it can skip the duplicate when Windows
+did save a file.
 
 ## What it watches
 
@@ -93,14 +102,21 @@ MarkShots to detect.
 
 ## Everyday use
 
-- **Prompt**: choose a retention period, keep it forever, or delete it now.
-  If you ignore it, the default action is applied after 45 seconds
-  (7 days by default — both configurable in Settings).
+- **Prompt**: choose a quick timer (30 min, 4 hours, 3 days), keep it forever,
+  delete it now, or set a custom duration. **Edit | Crop** opens the image in
+  Paint. If you ignore the prompt, the default action is applied after 45
+  seconds (7 days by default — both configurable in Settings). Keys pressed in
+  the first 0.7 seconds are ignored so typing in another app cannot trigger a
+  decision.
+- **Full-screen apps**: when another program covers the whole screen (game,
+  video, presentation), the prompt moves to a small bottom-right card and does
+  not take keyboard focus.
 - **Main window**: shows every tracked screenshot, its capture time, size,
   status, and expiry. Select a row to keep, re-time, open, reveal, or delete it.
   The list refreshes automatically; countdowns update live.
 - **Tray icon**: double-click to open, right-click for
-  **Open MarkShots / Pause watching / Settings / Quit**.
+  **Open MarkShots / Pause watching / Pause for 1 hour / Pause until tomorrow /
+  Keep last screenshot / Open screenshots folder / Settings / Quit**.
 - **Closing the window** keeps the app running in the tray (unless you turn
   that off in Settings).
 - **Pause watching** stops prompting for new files but still expires the ones
@@ -125,6 +141,7 @@ MarkShots to detect.
 | --- | --- |
 | Watched folders | Where to look for new screenshots. Subfolders are not scanned. |
 | Watch every new image | Prompt for all new images, not only screenshot-like names. |
+| Capture screenshots copied to the clipboard | Saves images copied with Win+Shift+S when Windows does not save a file (off by default). |
 | Apply after … seconds | How long the prompt waits before using the default. |
 | Then | Default decision: keep forever, a retention period, or “Decide later”. |
 | Play a sound | Play the standard notification sound when a prompt appears. |
@@ -206,6 +223,13 @@ Run the UI end-to-end smoke test (creates a fake screenshot, clicks
 python tools\ui_smoke.py
 ```
 
+Run the clipboard capture test (puts a bitmap on the clipboard, waits for
+MarkShots to save and track it):
+
+```bat
+python tools\clipboard_smoke.py
+```
+
 `tools\ui_shot.py` and `tools\make_icon.py` are development helpers that
 capture the app windows and regenerate the icon from
 `windows\assets\app-logo.png`. The icon generator needs Pillow
@@ -217,6 +241,7 @@ capture the app windows and regenerate the icon from
 screenshot-keeper/
 ├─ README.md
 ├─ CHANGELOG.md
+├─ android/                # MarkShots Mobile native Android companion app (Kotlin + Compose)
 ├─ docs/screenshots/       # README screenshots
 ├─ packaging/
 │  ├─ build_release.ps1   # builds exe + installer + zip into release/
@@ -226,34 +251,40 @@ screenshot-keeper/
 ├─ tools/
 │  ├─ make_icon.py        # generates windows/assets/app.ico
 │  ├─ ui_smoke.py         # end-to-end UI test
+│  ├─ clipboard_smoke.py  # clipboard capture test
 │  └─ ui_shot.py          # dev screenshots of the UI
 └─ windows/
    ├─ run.cmd             # launch in the background (pythonw)
    ├─ run_debug.cmd       # launch with a console + debug logs
    ├─ run.pyw             # entry point
-   ├─ requirements.txt    # “none” — standard library only
+   ├─ requirements.txt    # cryptography, qrcode, pillow
    ├─ version_info.txt    # EXE properties (name, version, description)
-   ├─ assets/app.ico
+   ├─ assets/             # app.ico, app-logo.png, MaterialSymbolsRounded.ttf
    └─ markshots/
       ├─ app.py           # controller, prompt queue, expiry sweeper
-      ├─ config.py        # JSON settings (+ old-data migration)
-      ├─ store.py         # SQLite model
+      ├─ clips.py         # clipboard text + image capture/sync helpers
+      ├─ config.py        # JSON settings (+ sync config & migration)
+      ├─ store.py         # SQLite model (screenshots + clipboard history)
+      ├─ sync.py          # AES-256-GCM LAN HTTP/SSE + UDP + Bluetooth RFCOMM server
       ├─ watcher.py       # folder polling / new-file detection
-      ├─ winutil.py       # Recycle Bin, autostart, single instance, DPI
+      ├─ winutil.py       # Recycle Bin, autostart, single instance, clipboard
       ├─ tray.py          # Win32 tray icon via ctypes
-      ├─ ui.py            # prompt + manager window (tkinter)
+      ├─ theme.py         # dark theme, rounded widgets, Material Symbols, logo
+      ├─ ui.py            # prompt, manager, clipboard tab & Link Phone dialog
       └─ selftest.py      # headless checks
 ```
 
 ## Optional: build a single .exe
 
-The app runs directly from Python, but if you want a standalone executable:
+The app runs directly from Python (`pip install -r windows\requirements.txt`), or you can build a standalone executable:
 
 ```bat
 cd windows
-python -m pip install pyinstaller
+python -m pip install -r requirements.txt pyinstaller
 python -m PyInstaller --noconsole --onefile --name MarkShots ^
-  --icon assets\app.ico --add-data "assets;assets" run.pyw
+  --icon assets\app.ico --add-data "assets;assets" ^
+  --hidden-import cryptography.hazmat.primitives.ciphers.aead ^
+  --collect-submodules cryptography --collect-submodules qrcode run.pyw
 ```
 
 The result is `windows\dist\MarkShots.exe`. Keep the `assets` folder bundled as
@@ -268,12 +299,12 @@ shown. (Autostart automatically uses the .exe path when the app is frozen.)
 | Tray icon disappeared | Explorer may have restarted; it normally comes back automatically. Launch the app again — it focuses the running copy instead of starting a second one. |
 | App won't start | Open `%APPDATA%\MarkShots\app.log`, or run `windows\run_debug.cmd` to see the error. |
 | “Delete failed” | The file is locked or in a protected folder; close the program using it. The screenshot is not deleted. |
-| Prompt steals focus | It is designed to appear immediately after capture. Choose an answer; it will not appear again for that file. |
+| Prompt steals focus | It is designed to appear immediately after capture; keys are ignored for 0.7 seconds so a stray key cannot decide. In a full-screen app it appears as a corner card instead. |
 
 ## Notes
 
-- This build targets **Windows only**. The Android version was intentionally
-  left out of this project.
+- Desktop targets **Windows 10/11 (64-bit)**; the companion app under `android/`
+  targets **Android 8.0+ (API 26–35)**.
 - Windows path length limits and network drives are inherited from the OS; the
   Recycle Bin must be available for expiration to work.
 
